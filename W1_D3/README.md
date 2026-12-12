@@ -25,7 +25,7 @@ If you run it again on the same day, it adds another row under the same header.
 
 | Date & Time | Fetched Data | Comment |
 |---|---|---|
-| 2026-12-12 23:55:48 | Chennai: Overcast +24°C | Overcast: ideal for an evening walk, the sky has its AC on. |
+| 2026-12-13 00:03:05 | Chennai: Overcast +24°C | Overcast: ideal for an evening walk, the sky has its AC on. |
 
 See [`daily-report-bot/`](daily-report-bot/) for a sample `.xlsx` and screenshot.
 
@@ -75,9 +75,9 @@ Comment: Overcast: ideal for an evening walk, the sky has its AC on.
 No report for today yet, creating a new workbook.
 Working in Excel workbook: Book1
 Header was missing - added it in row 1.
-Verified row 2: 2026-12-12 23:55:48 | Chennai: Overcast +24°C | Overcast: ideal for an evening walk, the sky has its AC on.
-Screenshot saved: .../daily-report-bot/daily_report_2026-12-12.png
-Excel file saved: .../daily-report-bot/daily_report_2026-12-12.xlsx
+Verified row 2: 2026-12-13 00:03:05 | Chennai: Overcast +24°C | Overcast: ideal for an evening walk, the sky has its AC on.
+Screenshot saved: .../daily-report-bot/daily_report_2026-12-13.png
+Excel file saved: .../daily-report-bot/daily_report_2026-12-13.xlsx
 Closed the workbook.
 ```
 
