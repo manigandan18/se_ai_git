@@ -59,5 +59,9 @@ temp/
 .DS_Store
 Thumbs.db
 
+# ===== Office / spreadsheet temp files =====
+~$*
+*_tmp.xlsx
+
 # ===== Claude Code =====
 .claude/settings.local.json
