@@ -1,0 +1,10 @@
+langchain~=1.7
+langchain-openai~=1.8
+langchain-chroma~=1.2
+langchain-text-splitters~=1.2
+pypdf~=7.4
+python-dotenv~=1.2
+fastapi~=0.168
+uvicorn[standard]~=0.58
+python-multipart~=0.0.37
+bcrypt==5.0.0
