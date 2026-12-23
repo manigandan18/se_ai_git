@@ -1,0 +1,40 @@
+{
+  "subject": "A woman flower seller in her fifties, wearing a deep maroon Madurai Sungudi cotton sari covered in tiny white tie-dyed dots.",
+  "composition": {
+    "camera": {
+      "shot": "medium-wide shot showing the seller, her stall and part of the lane",
+      "lens": "35mm",
+      "angle": "eye level with the seated seller"
+    },
+    "aspect_ratio": "16:9"
+  },
+  "action": "Seated cross-legged behind her stall, she ties tight unopened Madurai malli jasmine buds into a string with banana fibre. Her eyes are on her hands, not on the camera.",
+  "location": {
+    "setting": {
+      "place": "Mattuthavani flower market, Madurai, Tamil Nadu: a narrow lane of plain open-fronted concrete stalls, jute sacks of jasmine buds, a steel weighing scale, a wet cement floor",
+      "era": "present day, a working morning on the eve of Meenakshi Thirukalyanam in the Chithirai festival",
+      "time_of_day": "before sunrise"
+    }
+  },
+  "aesthetic": {
+    "lighting": "one bare warm bulb hanging above the stall, plus whatever natural light the time of day gives; soft real shadows, no studio light",
+    "palette": [
+      "jasmine white",
+      "deep maroon",
+      "banana-leaf green",
+      "wet cement grey"
+    ],
+    "style": "documentary photograph, natural skin texture, slight film grain, unposed"
+  },
+  "avoid": [
+    "temple gopuram in the background",
+    "bridal jewellery or silk sari",
+    "smiling at the camera",
+    "fully opened jasmine flowers",
+    "marigold garlands filling the frame",
+    "tourists",
+    "text, signboards or watermarks",
+    "extra or distorted fingers",
+    "oversaturated postcard colours"
+  ]
+}
