@@ -1,0 +1,12 @@
+﻿Student_ID,Name,Email,is_email_valid,Phone,is_phone_valid,Course,Fee_Paid,status,City,Enrolled_Date,note,is_duplicate
+STU1004,Anitha R,anitha@gmail.com,TRUE,9000011111,TRUE,Machine Learning,FALSE,pending,Chennai,2025-04-05,,FALSE
+STU1008,Kavitha,kavitha99@gmail.com,TRUE,9988776655,TRUE,Machine Learning,TRUE,enrolled,Chennai,2025-01-15,,FALSE
+STU1011,Arun P,arunp@gmail.com,TRUE,7788990011,TRUE,Python,TRUE,enrolled,Chennai,2025-06-17,,FALSE
+STU1018,Saranya,saranya22@gmail.com,TRUE,,FALSE,Python,TRUE,enrolled,Chennai,2025-02-11,,FALSE
+STU1021,Muthu S,muthus@gmail.com,TRUE,8282828282,TRUE,Python,TRUE,enrolled,Chennai,2025-02-24,,FALSE
+STU1024,Divya P,divyap@yahoo.com,TRUE,8585858585,TRUE,Machine Learning,TRUE,enrolled,Chennai,2025-06-10,,FALSE
+STU1034,Mala S,malas@yahoo.com,TRUE,8454545454,TRUE,Machine Learning,FALSE,pending,Chennai,2025-03-21,,FALSE
+STU1038,Indira K,indirak@gmail.com,TRUE,,FALSE,Machine Learning,TRUE,enrolled,Chennai,2025-06-01,,FALSE
+STU1041,Kishore M,kishorem@gmail.com,TRUE,8010101010,TRUE,Machine Learning,TRUE,enrolled,Chennai,2025-02-21,,FALSE
+STU1044,Rekha N,rekhan@yahoo.com,TRUE,,FALSE,Python,TRUE,enrolled,Chennai,2025-02-05,,FALSE
+STU1050,Ammu K,ammuk@gmail.com,TRUE,9787878787,TRUE,Machine Learning,TRUE,enrolled,Chennai,2025-02-13,,FALSE

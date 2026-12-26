@@ -1,0 +1,529 @@
+{
+  "name": "Student_data_Cleansing",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        96
+      ],
+      "id": "4da8d03e-174d-452a-9479-c7a4028c8029",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1fY0ZAXRhP2zYMQqqI0KhsoNhU1w64TEF",
+          "mode": "list",
+          "cachedResultName": "students.csv",
+          "cachedResultUrl": "https://drive.google.com/file/d/1fY0ZAXRhP2zYMQqqI0KhsoNhU1w64TEF/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        96
+      ],
+      "id": "c706750d-94df-474c-bcf5-2ad2262bed10",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "jW0TD0m5TX0Siyi4",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        96
+      ],
+      "id": "e2a13262-9dbb-4086-8a60-312b0ba6a7f9",
+      "name": "Extract from File",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $input.all().filter(row => row.json.Student_ID).length }}",
+                    "rightValue": 0,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gt"
+                    },
+                    "id": "e0d811b8-dd97-4be4-8a8a-7c39a055bd7c"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Has Rows"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "ed85c6c3-fc2b-4e89-a3dc-c1617562b2cd",
+                    "leftValue": "={{ $input.all().filter(row => row.json.Student_ID).length }}",
+                    "rightValue": 0,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "No Rows"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        96
+      ],
+      "id": "76ac9f00-ceef-40d9-9f89-0649b48236b5",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "errorMessage": "No student rows found. Please check that students.csv has a Student_ID column and at least one student."
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        736,
+        336
+      ],
+      "id": "cf13732d-1fe9-4fcc-9560-169ada9cf754",
+      "name": "Stop and Error"
+    },
+    {
+      "parameters": {
+        "batchSize": 10,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        896,
+        -48
+      ],
+      "id": "c109520b-cd97-4bc1-becb-a2bb6f6d70c2",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Clean this student row and return ONLY one JSON object.\n\nRow data: {{ JSON.stringify($json) }}\n\nRules:\n- Student_ID: keep exactly as it is\n- Name: trim spaces, Title Case, but keep initials in capitals (Manoj K, Rajesh KK)\n- is_email_valid: check the format only. Any provider is allowed\n  (gmail, yahoo, outlook, company domains).\n  true if there is text before one @, and the part after @ has a dot\n  and an ending such as .com, .in or .org.\n  false if it is missing, has no @, or the part after @ is empty or has no dot.\n  Examples: asha@yahoo.com = true, asha@company.in = true,\n  asha@gmail = false, asha@ = false, asha123 = false\n- Phone: digits only, as text. If missing, use \"\"\n- is_phone_valid: true only if Phone has exactly 10 digits. Otherwise false\n- Course: only \"Python\", \"Machine Learning\" or \"Data Science\". ml or ML means Machine Learning\n- Fee_Paid: yes = true, no = false\n- City: trim spaces, Title Case. If missing, use \"UNKNOWN\"\n- Enrolled_Date: the input is DD-MM-YYYY. Convert it to YYYY-MM-DD\n\nAlways return all 10 fields. is_email_valid, is_phone_valid and Fee_Paid\nmust be true or false without quotes.\nReturn raw JSON only. No explanation. No markdown.",
+        "messages": {
+          "messageValues": []
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1120,
+        64
+      ],
+      "id": "e4bd9978-9cd3-4b2a-9475-4d385ea0da9d",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1120,
+        384
+      ],
+      "id": "c70fd4a4-4a1d-41bf-94bc-3a44ef77144d",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "w4vr13HHYtkb73aR",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const students = {};   // one entry per student, like a set of labelled boxes\n\nfor (const item of $input.all()) {\n  const row = { ...item.json, is_duplicate: false };\n\n  // Valid email = the key. Invalid email = use Student_ID, so it is never merged\n  const key = row.is_email_valid ? row.Email : row.Student_ID;\n  const first = students[key];\n\n  // 1. First time we see this student: keep the row and move on\n  if (!first) {\n    students[key] = row;\n    continue;\n  }\n\n  // 2. Same email again: fill the gaps in the first row\n  first.is_duplicate = true;\n\n  if (!first.is_phone_valid && row.is_phone_valid) {\n    first.Phone = row.Phone;\n    first.is_phone_valid = true;\n  }\n  if (first.City === \"UNKNOWN\") {\n    first.City = row.City;\n  }\n\n  // 3. A different course: keep both\n  if (!first.Course.split(\", \").includes(row.Course)) {\n    first.Course = first.Course + \", \" + row.Course;\n  }\n\n  // 4. Write down what was merged\n  first.note = (first.note + \" Merged with \" + row.Student_ID).trim();\n}\n\n// Send out one item per student\nreturn Object.values(students).map(student => ({ json: student }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1472,
+        -240
+      ],
+      "id": "d9e2e44c-9916-4e6c-95f1-72f1c30043f9",
+      "name": "Merge Duplicates"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pattern for a valid email: text + @ + text + dot + ending\nconst emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nconst output = [];\n\n// Go through each row that OpenAI returned\nfor (const item of $input.all()) {\n  let row = {};\n  let note = \"\";\n\n  // 1. Turn the text into real fields\n  try {\n    const text = item.json.text.replace(/```json|```/g, \"\").trim();\n    row = JSON.parse(text);\n  } catch (error) {\n    note = \"Could not read OpenAI answer: \" + item.json.text;\n  }\n\n  // 2. Final clean-up (spaces and small letters)\n  const email = String(row.Email || \"\").trim().toLowerCase();\n  const phone = String(row.Phone || \"\").replace(/\\D/g, \"\");\n\n  // 3. Compare OpenAI's email answer with our own check\n  const aiEmailValid = row.is_email_valid === true;\n  if (note === \"\" && aiEmailValid !== emailPattern.test(email)) {\n    note = \"Email check mismatch\";\n  }\n\n  // 4. Build the row, always in the same column order\n  output.push({\n    json: {\n      Student_ID: String(row.Student_ID || \"\").trim(),\n      Name: String(row.Name || \"\").trim(),\n      Email: email,\n      is_email_valid: aiEmailValid,\n      Phone: phone,\n      is_phone_valid: phone.length === 10,\n      Course: String(row.Course || \"\").trim(),\n      Fee_Paid: row.Fee_Paid === true,\n      status: row.Fee_Paid === true ? \"enrolled\" : \"pending\",\n      City: String(row.City || \"UNKNOWN\").trim(),\n      Enrolled_Date: row.Enrolled_Date || \"\",\n      note: note\n    }\n  });\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        -240
+      ],
+      "id": "34c985da-a2b1-4050-8b54-73c5a044d323",
+      "name": "Parse and Validate"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3a2db6cb-da58-4eac-8413-c714340e6073",
+              "leftValue": "={{ $json.City }}",
+              "rightValue": "Chennai",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "36559e22-9d91-419d-bf2c-bf10e87bbb3a",
+              "leftValue": "={{ $json.is_email_valid }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1696,
+        -240
+      ],
+      "id": "0e88ea14-0464-4821-b9f2-cd6a5f740658",
+      "name": "Check for Chennai City with Valid Emails"
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "Student_clean.csv"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1920,
+        -288
+      ],
+      "id": "f7a0053f-0191-4007-9f8a-4996380c6851",
+      "name": "Create Clean CSV"
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "Students_others.csv"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1920,
+        -96
+      ],
+      "id": "4468927c-75af-464a-a0e0-5248ce6470cd",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "name": "students_clean.csv",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1KFGes6cZg2gS7KgiLXrbsBN1M0VoDyMs",
+          "mode": "list",
+          "cachedResultName": "Social_eagle",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1KFGes6cZg2gS7KgiLXrbsBN1M0VoDyMs"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2144,
+        -288
+      ],
+      "id": "62a224e6-e11e-4486-b26a-2d590df0dcd0",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "jW0TD0m5TX0Siyi4",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "students_other.csv",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1KFGes6cZg2gS7KgiLXrbsBN1M0VoDyMs",
+          "mode": "list",
+          "cachedResultName": "Social_eagle",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1KFGes6cZg2gS7KgiLXrbsBN1M0VoDyMs"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2144,
+        -96
+      ],
+      "id": "52fac510-846a-46a7-9ace-96f8d2f84233",
+      "name": "Upload file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "jW0TD0m5TX0Siyi4",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Parse and Validate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and Validate": {
+      "main": [
+        [
+          {
+            "node": "Merge Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Check for Chennai City with Valid Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for Chennai City with Valid Emails": {
+      "main": [
+        [
+          {
+            "node": "Create Clean CSV",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Clean CSV": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Upload file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "84ba1e40-bfaa-43a6-ba0e-765ceaf726e8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3e5eaef59e70f6679614e7abe3a139e0b0ab6684ec6f8be69ce67e9cb7c471ac"
+  },
+  "nodeGroups": [],
+  "id": "OINfBprgzHeJsAKE",
+  "tags": []
+}

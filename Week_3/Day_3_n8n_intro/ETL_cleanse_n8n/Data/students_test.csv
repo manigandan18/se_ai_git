@@ -1,0 +1,7 @@
+Student_ID,Name,Email,Phone,Course,Fee_Paid,City,Enrolled_Date
+TST01,  priya s ,priya.s@yahoo.com,98765,ml,no,chennai,06-05-2025
+TST02,PRIYA S,PRIYA.S@YAHOO.COM,9876512345,Machine Learning,no,Chennai,06-05-2025
+TST03,anitha r,anitha@gmail.com,9000011111,ml,yes,,05-04-2025
+TST04,Anitha R, Anitha@gmail.com ,9000011111,data science,yes,CHENNAI,10-06-2025
+TST05,arun m,,9123456780,python,yes,chennai,12-03-2025
+TST06,divya r,,9123456781,python,yes,chennai,14-03-2025
