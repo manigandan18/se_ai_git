@@ -1,0 +1,197 @@
+{
+  "name": "W3_D4_sheets_",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e95cd9a8-857a-4ed2-a97b-9644dfcdf289",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "CAIE_Student_Status",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a2b23a74-3aa0-41b7-82e2-b000eb61409f",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Zn4HDtggCoz0A7Et",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Take ALL rows that came from Google Sheets\nconst rows = $input.all().map(item => item.json);\n\n// 2. Validate: keep only rows that have a name\nconst students = rows.filter(row => String(row.Name || '').trim() !== '');\n\n// 3. Empty sheet? Say so and stop here (the If node will read hasData)\nif (students.length === 0) {\n  return [{ json: { hasData: false, studentCount: 0 } }];\n}\n\n// 4. Count the students in each status\nconst countStatus = (status) =>\n  students.filter(s => String(s.Status || '').trim().toLowerCase() === status).length;\n\nconst active = countStatus('active');\nconst completed = countStatus('completed');\nconst pending = countStatus('pending');\n\n// 5. Build one table line per student\nconst cell = 'style=\"padding:8px;border:1px solid #ddd\"';\nconst tableRows = students.map(s => `\n  <tr>\n    <td ${cell}>${String(s.Name).trim()}</td>\n    <td ${cell}>${s.Course || 'Not given'}</td>\n    <td ${cell}>${s.Status || 'Not given'}</td>\n    <td ${cell}>₹${Number(s.Fee || 0).toLocaleString('en-IN')}</td>\n  </tr>`).join('');\n\n// 6. Build the subject and the message body\nconst today = new Date().toLocaleDateString('en-IN', {\n  timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric'\n});\n\nconst subject = `CAIE Student Status - ${students.length} students - ${today}`;\n\nconst body = `\n<p>Hi,</p>\n<p>Here is the latest student data from the sheet:</p>\n<p><b>Active:</b> ${active} | <b>Completed:</b> ${completed} | <b>Pending:</b> ${pending}</p>\n<table style=\"border-collapse:collapse;font-family:Arial\">\n  <tr style=\"background:#14213d;color:#ffffff\">\n    <th ${cell}>Name</th><th ${cell}>Course</th><th ${cell}>Status</th><th ${cell}>Fee</th>\n  </tr>${tableRows}\n</table>\n<p>Regards,<br>Your Automation Bot</p>`;\n\n// 7. Send ONE item forward = ONE email\nreturn [{ json: { hasData: true, studentCount: students.length, subject, body } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "b3173cef-36c0-45cd-a157-17e152bf5fe1",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b56a4c1f-9c1f-408d-83b0-786792d7093d",
+              "leftValue": "={{ $json.hasData }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "28a90396-2131-40d7-a305-55c3265aaf86",
+      "name": "Has Students ?"
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_EMAIL@example.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "3de936a4-665b-4538-b4fa-a88324021cbb",
+      "name": "Send a message",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1PqhXyETXMhJiR8c",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        896,
+        96
+      ],
+      "id": "17b9b10b-4807-42fa-a949-8e392b524abe",
+      "name": "No Operation, do nothing"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Has Students ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Students ?": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3b651a12-529f-4269-8967-ed0237f956f2",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "id": "OlRqRkKhLnzhtNYl",
+  "tags": []
+}
