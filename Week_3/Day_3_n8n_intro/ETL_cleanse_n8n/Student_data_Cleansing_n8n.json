@@ -17,10 +17,10 @@
         "operation": "download",
         "fileId": {
           "__rl": true,
-          "value": "1fY0ZAXRhP2zYMQqqI0KhsoNhU1w64TEF",
+          "value": "SAMPLE_FILE_ID_wJKrTTHwDQuQVAbMBN",
           "mode": "list",
           "cachedResultName": "students.csv",
-          "cachedResultUrl": "https://drive.google.com/file/d/1fY0ZAXRhP2zYMQqqI0KhsoNhU1w64TEF/view?usp=drivesdk"
+          "cachedResultUrl": "https://drive.google.com/file/d/SAMPLE_FILE_ID_wJKrTTHwDQuQVAbMBN/view?usp=drivesdk"
         },
         "options": {}
       },
@@ -150,7 +150,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=Clean this student row and return ONLY one JSON object.\n\nRow data: {{ JSON.stringify($json) }}\n\nRules:\n- Student_ID: keep exactly as it is\n- Name: trim spaces, Title Case, but keep initials in capitals (Manoj K, Rajesh KK)\n- is_email_valid: check the format only. Any provider is allowed\n  (gmail, yahoo, outlook, company domains).\n  true if there is text before one @, and the part after @ has a dot\n  and an ending such as .com, .in or .org.\n  false if it is missing, has no @, or the part after @ is empty or has no dot.\n  Examples: asha@yahoo.com = true, asha@company.in = true,\n  asha@gmail = false, asha@ = false, asha123 = false\n- Phone: digits only, as text. If missing, use \"\"\n- is_phone_valid: true only if Phone has exactly 10 digits. Otherwise false\n- Course: only \"Python\", \"Machine Learning\" or \"Data Science\". ml or ML means Machine Learning\n- Fee_Paid: yes = true, no = false\n- City: trim spaces, Title Case. If missing, use \"UNKNOWN\"\n- Enrolled_Date: the input is DD-MM-YYYY. Convert it to YYYY-MM-DD\n\nAlways return all 10 fields. is_email_valid, is_phone_valid and Fee_Paid\nmust be true or false without quotes.\nReturn raw JSON only. No explanation. No markdown.",
+        "text": "=Clean this student row and return ONLY one JSON object.\n\nRow data: {{ JSON.stringify($json) }}\n\nRules:\n- Student_ID: keep exactly as it is\n- Name: trim spaces, Title Case, but keep initials in capitals (Manoj K, Rajesh KK)\n- is_email_valid: check the format only. Any provider is allowed\n  (gmail, yahoo, outlook, company domains).\n  true if there is text before one @, and the part after @ has a dot\n  and an ending such as .com, .in or .org.\n  false if it is missing, has no @, or the part after @ is empty or has no dot.\n  Examples: asha@example.com = true, asha@example.in = true,\n  asha@gmail = false, asha@ = false, asha123 = false\n- Phone: digits only, as text. If missing, use \"\"\n- is_phone_valid: true only if Phone has exactly 10 digits. Otherwise false\n- Course: only \"Python\", \"Machine Learning\" or \"Data Science\". ml or ML means Machine Learning\n- Fee_Paid: yes = true, no = false\n- City: trim spaces, Title Case. If missing, use \"UNKNOWN\"\n- Enrolled_Date: the input is DD-MM-YYYY. Convert it to YYYY-MM-DD\n\nAlways return all 10 fields. is_email_valid, is_phone_valid and Fee_Paid\nmust be true or false without quotes.\nReturn raw JSON only. No explanation. No markdown.",
         "messages": {
           "messageValues": []
         },
@@ -302,10 +302,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1KFGes6cZg2gS7KgiLXrbsBN1M0VoDyMs",
+          "value": "SAMPLE_FOLDER_ID_JMRUSQcYCKAQ8CF6",
           "mode": "list",
           "cachedResultName": "Social_eagle",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1KFGes6cZg2gS7KgiLXrbsBN1M0VoDyMs"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/SAMPLE_FOLDER_ID_JMRUSQcYCKAQ8CF6"
         },
         "options": {}
       },
@@ -334,10 +334,10 @@
         },
         "folderId": {
           "__rl": true,
-          "value": "1KFGes6cZg2gS7KgiLXrbsBN1M0VoDyMs",
+          "value": "SAMPLE_FOLDER_ID_JMRUSQcYCKAQ8CF6",
           "mode": "list",
           "cachedResultName": "Social_eagle",
-          "cachedResultUrl": "https://drive.google.com/drive/folders/1KFGes6cZg2gS7KgiLXrbsBN1M0VoDyMs"
+          "cachedResultUrl": "https://drive.google.com/drive/folders/SAMPLE_FOLDER_ID_JMRUSQcYCKAQ8CF6"
         },
         "options": {}
       },
@@ -521,7 +521,7 @@
   "versionId": "84ba1e40-bfaa-43a6-ba0e-765ceaf726e8",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "3e5eaef59e70f6679614e7abe3a139e0b0ab6684ec6f8be69ce67e9cb7c471ac"
+    "instanceId": "059435c9d096913fb288f535d65c652ca1e5ad154b66b471f3df69f92b67a441"
   },
   "nodeGroups": [],
   "id": "OINfBprgzHeJsAKE",
